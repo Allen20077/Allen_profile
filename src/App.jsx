@@ -553,20 +553,7 @@ function Home() {
           </div>
         </div>
       )}
-
-      <section className="intro-section">
-        <div className="page-container intro-content">
-
-          <span className="section-label">MY MINDSET</span>
-
-<h2>
-  I don't just follow technology.
-  <span> I explore it, challenge it and turn ideas into reality.</span>
-          </h2>
-
-        </div>
-      </section>
-
+      
       <section className="page-container featured-section">
 
         <div className="section-heading-row">

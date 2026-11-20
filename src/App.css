@@ -2482,12 +2482,19 @@ grid-template-columns: 10% 90% !important;
     text-align: center !important;
   }
 }
-/* MOVE MINDSET CONTENT UP */
-.intro-content {
-  transform: translateY(-20px) !important;
-}
-/* PROJECT CARD — IMPROVE TEXT READABILITY */
 
+/* MOVE MINDSET CONTENT DOWN */
+.intro-content {
+  transform: translateY(30px) !important;
+}
+
+/* Remove the unwanted line below the hero */
+.hero {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* PROJECT CARD — IMPROVE TEXT READABILITY */
 .project-card h3 {
   font-size: 23px !important;
 }
@@ -5311,4 +5318,341 @@ grid-template-columns: 10% 90% !important;
 
 .credential-view:hover {
   color: #7c9cff;
+}
+
+/* ==========================================
+   ALLEN JOSEPH — BLACK & ICE TEAL THEME
+   Final portfolio color system
+========================================== */
+
+:root {
+  --bg: #050706;
+  --surface: #111815;
+  --text: #F4F7F5;
+  --muted: #A8C8C0;
+  --green: #65D6C2;
+  --border: #263B34;
+
+  --black: #050706;
+  --card: #111815;
+  --teal: #65D6C2;
+  --light-teal: #A8C8C0;
+  --white: #F4F7F5;
+  --border-dark: #263B34;
+}
+
+/* GLOBAL BACKGROUND */
+
+html,
+body,
+#root,
+.portfolio {
+  background: #050706 !important;
+  color: #F4F7F5 !important;
+}
+
+body {
+  margin: 0;
+}
+
+/* NAVIGATION */
+
+.navbar,
+.navbar-advanced {
+  background: #050706 !important;
+  border-color: #263B34 !important;
+}
+
+.logo,
+.nav-brand,
+.nav-link {
+  color: #F4F7F5 !important;
+}
+
+.logo img,
+.nav-brand img {
+  filter: brightness(0) invert(1);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #65D6C2 !important;
+}
+
+.nav-contact,
+.nav-contact-premium {
+  color: #65D6C2 !important;
+  border-color: #65D6C2 !important;
+  background: transparent !important;
+}
+
+.availability,
+.nav-availability {
+  color: #A8C8C0 !important;
+}
+
+/* HERO TEXT */
+
+.hero h1,
+.page-title,
+.section-title {
+  color: #F4F7F5 !important;
+}
+
+.hero-role {
+  color: #F4F7F5 !important;
+}
+
+.outline-text {
+  color: transparent !important;
+  -webkit-text-stroke: 1.5px #65D6C2 !important;
+}
+
+.hero-description,
+.page-subtitle {
+  color: #A8C8C0 !important;
+}
+
+.eyebrow,
+.section-label,
+.project-category {
+  color: #65D6C2 !important;
+}
+
+/* HERO ANIMATED ORB */
+
+.hero-orb {
+  background: linear-gradient(
+    145deg,
+    #B8F0E5 0%,
+    #65D6C2 48%,
+    #247E70 100%
+  ) !important;
+
+  color: #050706 !important;
+  box-shadow: 0 0 85px #65D6C235 !important;
+}
+
+.orb-dot {
+  background: #F4F7F5 !important;
+  box-shadow: 0 0 15px #65D6C2 !important;
+}
+
+/* ORBIT RINGS */
+
+.orbit {
+  border-color: #65D6C255 !important;
+}
+
+.orbit-two {
+  border-color: #A8C8C035 !important;
+}
+
+/* HERO GRID */
+
+.hero-art {
+  background-image:
+    linear-gradient(#65D6C210 1px, transparent 1px),
+    linear-gradient(90deg, #65D6C210 1px, transparent 1px) !important;
+}
+
+.hero-art::before {
+  background: #65D6C215 !important;
+}
+
+/* FLOATING LABELS */
+
+.floating-label {
+  background: #111815 !important;
+  border-color: #263B34 !important;
+  color: #F4F7F5 !important;
+  box-shadow: 0 5px 25px #00000055 !important;
+}
+
+.floating-label svg {
+  color: #65D6C2 !important;
+}
+
+.orb-caption,
+.hero-bottom {
+  color: #A8C8C0 !important;
+}
+
+/* HERO BUTTONS */
+
+.primary-button,
+.dark-button {
+  background: #65D6C2 !important;
+  color: #050706 !important;
+  border-color: #65D6C2 !important;
+}
+
+.primary-button:hover,
+.dark-button:hover {
+  background: #A8C8C0 !important;
+  border-color: #A8C8C0 !important;
+  color: #050706 !important;
+  box-shadow: 0 8px 28px #65D6C230 !important;
+}
+
+.secondary-button {
+  background: transparent !important;
+  color: #F4F7F5 !important;
+}
+
+.secondary-button:hover {
+  color: #65D6C2 !important;
+}
+
+/* DOWNLOAD CV BUTTON */
+
+.hero-actions button.secondary-button {
+  background: transparent !important;
+  color: #65D6C2 !important;
+  border-color: transparent !important;
+}
+
+.hero-actions button.secondary-button:hover {
+  background: #65D6C215 !important;
+  color: #A8C8C0 !important;
+}
+
+/* CONTENT CARDS */
+
+.featured-card,
+.project-card,
+.skill-card,
+.info-card,
+.contact-card,
+.project-detail-aside,
+.credential-card {
+  background: #111815 !important;
+  color: #F4F7F5 !important;
+  border-color: #263B34 !important;
+}
+
+.featured-card:hover,
+.project-card:hover,
+.skill-card:hover,
+.credential-card:hover {
+  border-color: #65D6C2 !important;
+  box-shadow: 0 12px 35px #00000050 !important;
+}
+
+/* SECTIONS */
+
+.intro-section,
+.about-quote {
+  background: #0B100E !important;
+  color: #F4F7F5 !important;
+  border-color: #263B34 !important;
+}
+
+.home-cta {
+  background: #111815 !important;
+  color: #F4F7F5 !important;
+}
+
+.home-cta h2,
+.home-cta h2 span {
+  color: #F4F7F5 !important;
+}
+
+.home-cta .section-label {
+  color: #65D6C2 !important;
+}
+
+/* PROJECT VISUALS */
+
+.project-visual,
+.project-detail-visual {
+  background: #111815 !important;
+  color: #65D6C2 !important;
+  border-color: #263B34 !important;
+}
+
+/* TECHNOLOGY TAGS */
+
+.technology-list span,
+.skill-technologies span {
+  background: #17231F !important;
+  color: #A8C8C0 !important;
+  border-color: #263B34 !important;
+}
+
+/* TIMELINE */
+
+.timeline {
+  border-color: #65D6C2 !important;
+}
+
+.timeline-item > svg {
+  background: #111815 !important;
+  color: #65D6C2 !important;
+  border-color: #263B34 !important;
+}
+
+/* LINKS */
+
+.view-all,
+.back-link,
+.social-row a,
+.social-links a,
+.footer-bottom a {
+  color: #65D6C2 !important;
+}
+
+.social-row {
+  color: #F4F7F5 !important;
+  border-color: #263B34 !important;
+}
+
+/* CERTIFICATIONS */
+
+.credential-icon,
+.credential-category,
+.credential-count,
+.credential-view {
+  color: #65D6C2 !important;
+}
+
+.credential-card p,
+.credential-issuer,
+.credential-date {
+  color: #A8C8C0 !important;
+}
+
+.credential-intro {
+  background: #111815 !important;
+  border-color: #263B34 !important;
+}
+
+/* FOOTER */
+
+.footer {
+  background: #050706 !important;
+  color: #F4F7F5 !important;
+  border-color: #263B34 !important;
+}
+
+.footer-top > p,
+.footer-bottom {
+  color: #A8C8C0 !important;
+}
+
+/* STATUS INDICATORS */
+
+.status-dot,
+.nav-status-dot {
+  background: #65D6C2 !important;
+  box-shadow: 0 0 12px #65D6C280 !important;
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 650px) {
+  .nav-links {
+    background: #050706 !important;
+    border-color: #263B34 !important;
+  }
 }
