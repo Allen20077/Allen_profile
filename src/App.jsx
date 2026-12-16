@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Routes,
   Route,
@@ -29,8 +29,9 @@ import {
   Camera,
   Award,
 } from "lucide-react";
-
+import { supabase } from "./lib/supabase";
 import "./App.css";
+import Admin from "./Admin";
 
 /* PERSONAL INFORMATION */
 const profile = {
@@ -301,7 +302,8 @@ function Navbar() {
     { name: "Certifications", path: "/certifications" },
     { name: "Expertise", path: "/skills" },
     { name: "Experience", path: "/experience" },
-    { name: "Contact", path: "/contact" }
+{ name: "Contact", path: "/contact" },
+{ name: "Admin", path: "/admin" }
   ];
 
   return (
@@ -752,6 +754,51 @@ function About() {
 /* PROJECTS PAGE */
 
 function Projects() {
+  const [databaseProjects, setDatabaseProjects] = useState([]);
+  const [loadingProjects, setLoadingProjects] = useState(true);
+
+  useEffect(() => {
+    async function fetchProjects() {
+      const { data, error } = await supabase
+        .from("projects")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Unable to load Supabase projects:", error.message);
+      } else {
+        const formattedProjects = (data || []).map((item) => ({
+          id: item.slug || item.id,
+          number: "",
+          name: item.name,
+          category: item.category || "",
+          description: item.description || "",
+          technologies: item.technologies || [],
+          github: item.github || "",
+          demo: item.demo || "",
+          image: item.image_url || "",
+          created_at: item.created_at,
+        }));
+
+        setDatabaseProjects(formattedProjects);
+      }
+
+      setLoadingProjects(false);
+    }
+
+    fetchProjects();
+  }, []);
+
+  // Keep existing hardcoded projects as fallback.
+  // Supabase projects appear first.
+  const existingIds = new Set(databaseProjects.map((p) => p.id));
+
+  const remainingProjects = projects.filter(
+    (project) => !existingIds.has(project.id)
+  );
+
+  const allProjects = [...databaseProjects, ...remainingProjects];
+
   return (
     <section className="page-container inner-page contact-page">
 
@@ -762,28 +809,34 @@ function Projects() {
         subtitle="Technical projects, experiments and applications built while exploring technology."
       />
 
+      {loadingProjects && (
+        <p className="project-loading">Loading projects...</p>
+      )}
+
       <div className="project-grid">
 
-        {projects.map((project) => (
+        {allProjects.map((project, index) => (
 
           <article className="project-card" key={project.id}>
 
             <div className="project-card-top">
-              <span>{project.number} / PROJECT</span>
+              <span>
+                {String(index + 1).padStart(2, "0")} / PROJECT
+              </span>
               <ArrowUpRight />
             </div>
 
-           <div className="project-visual">
-  {project.image ? (
-    <img
-      src={project.image}
-      alt={`${project.name} screenshot`}
-      className="project-image"
-    />
-  ) : (
-    <Layers size={48} />
-  )}
-</div>
+            <div className="project-visual">
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt={`${project.name} screenshot`}
+                  className="project-image"
+                />
+              ) : (
+                <Layers size={48} />
+              )}
+            </div>
 
             <span className="project-category">
               {project.category}
@@ -794,7 +847,7 @@ function Projects() {
             <p>{project.description}</p>
 
             <div className="technology-list">
-              {project.technologies.map((tech) => (
+              {(project.technologies || []).map((tech) => (
                 <span key={tech}>{tech}</span>
               ))}
             </div>
@@ -806,7 +859,11 @@ function Projects() {
               </Link>
 
               {project.github && (
-                <a href={project.github} target="_blank" rel="noreferrer">
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   <Code2 size={18} />
                 </a>
               )}
@@ -823,17 +880,86 @@ function Projects() {
   );
 }
 
+
 /* INDIVIDUAL PROJECT PAGE */
 
 function ProjectDetails() {
   const { id } = useParams();
 
-  const project = projects.find((item) => item.id === id);
+  const existingProject = projects.find(
+    (item) => item.id === id
+  );
+
+  const [databaseProject, setDatabaseProject] = useState(null);
+  const [loading, setLoading] = useState(!existingProject);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (existingProject) {
+      setLoading(false);
+      return;
+    }
+
+    let active = true;
+
+    async function fetchProject() {
+      setLoading(true);
+      setError("");
+
+      const { data, error } = await supabase
+        .from("projects")
+        .select("*")
+        .eq("slug", id)
+        .maybeSingle();
+
+      if (!active) return;
+
+      if (error) {
+        console.error("Project loading error:", error);
+        setError("Unable to load this project.");
+      } else if (!data) {
+        setError("Project not found.");
+      } else {
+        setDatabaseProject({
+          id: data.slug || String(data.id),
+          number: "NEW",
+          name: data.name,
+          category: data.category || "PROJECT",
+          description: data.description || "",
+          technologies: data.technologies || [],
+          github: data.github || "",
+          demo: data.demo || "",
+          image: data.image_url || "",
+        });
+      }
+
+      setLoading(false);
+    }
+
+    fetchProject();
+
+    return () => {
+      active = false;
+    };
+  }, [id, existingProject]);
+
+  const project = existingProject || databaseProject;
+
+  if (loading) {
+    return (
+      <section className="page-container inner-page contact-page">
+        <h1 className="page-title">Loading project...</h1>
+      </section>
+    );
+  }
 
   if (!project) {
     return (
       <section className="page-container inner-page contact-page">
-        <h1 className="page-title">Project not found.</h1>
+        <h1 className="page-title">
+          {error || "Project not found."}
+        </h1>
+
         <Link to="/projects" className="primary-button">
           <ArrowLeft size={16} /> Back to Projects
         </Link>
@@ -849,26 +975,25 @@ function ProjectDetails() {
       </Link>
 
       <PageHeading
-        number={project.number}
+        number={project.number || "PROJECT"}
         label="PROJECT CASE STUDY"
         title={`${project.name}.`}
         subtitle={project.category}
       />
 
-  
-<div className="project-detail-visual">
-  {project.image ? (
-    <img
-      src={project.image}
-      alt={`${project.name} project screenshot`}
-      className="project-detail-image"
-    />
-  ) : (
-    <Layers size={48} />
-  )}
-  <span>PROJECT SHOWCASE</span>
-</div>
+      <div className="project-detail-visual">
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={`${project.name} project screenshot`}
+            className="project-detail-image"
+          />
+        ) : (
+          <Layers size={48} />
+        )}
 
+        <span>PROJECT SHOWCASE</span>
+      </div>
 
       <div className="project-detail-grid">
 
@@ -879,33 +1004,41 @@ function ProjectDetails() {
           <h2>Technologies used</h2>
 
           <div className="technology-list">
-            {project.technologies.map((tech) => (
+            {(project.technologies || []).map((tech) => (
               <span key={tech}>{tech}</span>
             ))}
           </div>
 
           <h2>Development and implementation</h2>
-          <p>
-            We will add the actual problem statement,
-            architecture, implementation details, challenges,
-            screenshots and outcomes for this project.
-          </p>
+
+          <p>{project.description}</p>
         </div>
 
         <aside className="project-detail-aside">
           <span>PROJECT LINKS</span>
 
           {project.github ? (
-            <a href={project.github} target="_blank" rel="noreferrer">
-              <Code2 size={17} /> GitHub <ExternalLink size={14} />
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Code2 size={17} />
+              GitHub
+              <ExternalLink size={14} />
             </a>
           ) : (
             <p>GitHub repository coming soon.</p>
           )}
 
           {project.demo ? (
-            <a href={project.demo} target="_blank" rel="noreferrer">
-              Live Demo <ExternalLink size={14} />
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Live Demo
+              <ExternalLink size={14} />
             </a>
           ) : (
             <p>Live demo coming soon.</p>
@@ -1544,6 +1677,7 @@ export default function App() {
 
       <main>
         <Routes>
+          <Route path="/admin" element={<Admin />} />
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
