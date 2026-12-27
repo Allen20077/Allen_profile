@@ -1159,7 +1159,37 @@ function Skills() {
 }
 
 function Certifications() {
-  const certificates = [
+  const [databaseCertificates, setDatabaseCertificates] = useState([]);
+
+  useEffect(() => {
+  async function loadCertificates() {
+    const { data, error } = await supabase
+      .from("certifications")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("Certificate loading error:", error);
+      return;
+    }
+
+    setDatabaseCertificates(
+      (data || []).map((item) => ({
+        name: item.name,
+        issuer: item.issuer,
+        category: item.category || "Certification",
+        description: item.description || "",
+        file: item.file_url || "",
+        date: item.date || "",
+        featured: item.featured || false,
+      }))
+    );
+  }
+
+    loadCertificates();
+  }, []);
+
+  const staticCertificates = [
     {
       name: "Microsoft Azure AI Fundamentals",
       issuer: "Microsoft / Certiport",
@@ -1377,7 +1407,11 @@ function Certifications() {
   file: "EWB_Certificate_Allen_Joseph_EWB-INT-2026-2395.pdf",
   date: "October 31, 2026"
 }
+  ];
 
+  const certificates = [
+    ...databaseCertificates,
+    ...staticCertificates,
   ];
 
   return (
@@ -1449,9 +1483,11 @@ function Certifications() {
 )}
             <a
               className="credential-view"
-              href={`/certificates/${encodeURIComponent(
-                certificate.file
-              )}`}
+href={
+  certificate.file?.startsWith("http")
+    ? certificate.file
+    : `/certificates/${encodeURIComponent(certificate.file)}`
+}
               target="_blank"
               rel="noopener noreferrer"
             >
