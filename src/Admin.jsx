@@ -21,19 +21,19 @@ export default function Admin() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
 
-  const emptyForm = {
-    name: "",
-    slug: "",
-    category: "",
-    description: "",
-    technologies: "",
-    github: "",
-    demo: "",
-    issuer: "",
-    date: "",
-    file_url: "",
-    featured: false,
-  };
+const emptyForm = {
+  name: "",
+  category: "",
+  description: "",
+  technologies: "",
+  github: "",
+  demo: "",
+  external_url: "",
+  issuer: "",
+  date: "",
+  file_url: "",
+  featured: false,
+};
 
   const [form, setForm] = useState(emptyForm);
   const isProjects = section === "projects";
@@ -137,25 +137,27 @@ export default function Admin() {
       const uploadedUrl = file ? await uploadFile(file) : null;
 
       let payload;
+if (isProjects) {
+  const slug = form.name
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
-      if (isProjects) {
-        const slug =
-          form.slug.trim() ||
-          form.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-");
-
-        payload = {
-          name: form.name,
-          slug,
-          category: form.category,
-          description: form.description,
-          technologies: form.technologies
-            .split(",")
-            .map((x) => x.trim())
-            .filter(Boolean),
-          github: form.github,
-          demo: form.demo,
-          image_url: uploadedUrl || form.image_url || "",
-        };
+  payload = {
+    name: form.name.trim(),
+    slug,
+    category: form.category,
+    description: form.description,
+    technologies: form.technologies
+      .split(",")
+      .map((x) => x.trim())
+      .filter(Boolean),
+    github: form.github.trim(),
+    demo: form.demo.trim(),
+    external_url: form.external_url.trim(),
+    image_url: uploadedUrl || form.image_url || "",
+  };
       } else {
         payload = {
           name: form.name,
@@ -293,7 +295,13 @@ export default function Admin() {
                 value={form.github}
                 onChange={(e) => setForm({ ...form, github: e.target.value })}
               />
-
+<input
+  placeholder="Chrome Web Store URL (optional)"
+  value={form.external_url}
+  onChange={(e) =>
+    setForm({ ...form, external_url: e.target.value })
+  }
+/>
               <input
                 placeholder="Live demo URL"
                 value={form.demo}

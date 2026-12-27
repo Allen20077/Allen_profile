@@ -36,7 +36,7 @@ import Admin from "./Admin";
 /* PERSONAL INFORMATION */
 const profile = {
   name: "Allen Joseph",
-  email: "YOUR_EMAIL@example.com",
+  email: "allenprinceaj86@gmail.com",
   github: "https://github.com/Allen20077",
   linkedin: "https://www.linkedin.com/in/allen-j-343547342",
   instagram: "YOUR_INSTAGRAM_PROFILE_URL"
@@ -776,6 +776,7 @@ function Projects() {
           technologies: item.technologies || [],
           github: item.github || "",
           demo: item.demo || "",
+          externalUrl: item.external_url || "",
           image: item.image_url || "",
           created_at: item.created_at,
         }));
@@ -929,6 +930,7 @@ function ProjectDetails() {
           technologies: data.technologies || [],
           github: data.github || "",
           demo: data.demo || "",
+          externalUrl: data.external_url || "",
           image: data.image_url || "",
         });
       }
@@ -1044,7 +1046,16 @@ function ProjectDetails() {
             <p>Live demo coming soon.</p>
           )}
         </aside>
-
+{project.externalUrl && (
+  <a
+    href={project.externalUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Chrome Web Store
+    <ExternalLink size={14} />
+  </a>
+)}
       </div>
 
     </section>
