@@ -768,7 +768,11 @@ function Projects() {
         console.error("Unable to load Supabase projects:", error.message);
       } else {
         const formattedProjects = (data || []).map((item) => ({
-          id: item.slug || item.id,
+          id: item.name
+  ?.trim()
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/^-|-$/g, "") || String(item.id),
           number: "",
           name: item.name,
           category: item.category || "",
@@ -907,11 +911,19 @@ function ProjectDetails() {
       setLoading(true);
       setError("");
 
-      const { data, error } = await supabase
-        .from("projects")
-        .select("*")
-        .eq("slug", id)
-        .maybeSingle();
+const { data: rows, error } = await supabase
+  .from("projects")
+  .select("*");
+
+const data = (rows || []).find((item) => {
+  const slug = item.name
+    ?.trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  return slug === id || item.slug === id || String(item.id) === id;
+}) || null;
 
       if (!active) return;
 

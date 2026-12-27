@@ -144,6 +144,9 @@ if (isProjects) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+  if (!slug) {
+    throw new Error("Enter a valid project name.");
+  }
   payload = {
     name: form.name.trim(),
     slug,
@@ -284,11 +287,6 @@ if (isProjects) {
 
           {isProjects ? (
             <>
-              <input
-                placeholder="URL slug (optional)"
-                value={form.slug}
-                onChange={(e) => setForm({ ...form, slug: e.target.value })}
-              />
 
               <input
                 placeholder="GitHub URL"
